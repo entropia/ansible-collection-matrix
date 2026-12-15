@@ -1,8 +1,0 @@
----
-
-- name: Restart hedwig container
-  community.docker.docker_container:
-    name: "{{ hedwig_container_name }}"
-    state: started
-    restart: true
-  listen: restart-hedwig

@@ -47,8 +47,6 @@ deploying commonly used matrix services:
   implementation in python, maintained mostly by element.
 - [`element`](roles/element/README.md): element-web, a reference matrix client implementation,
   able to run in the browser, maintained by element.
-- [`hedwig`](roles/hedwig/README.md): Hedwig, a push-gateway server alternative
-  to `sygnal`, developed by Famedly.
 
 ### Unmaintained roles
 
