@@ -14,10 +14,6 @@ rooms from within ansible.
 - [`matrix_login` (source)](plugins/modules/matrix_login.py):
   Create an access token for a matrix account.
   Logs in with user and password to obtain a matrix access token
-- [`matrix_uia_login` (source)](plugins/modules/matrix_uia_login.py):
-  Logs in with user and password to obtain a matrix access token, while
-  implementing [user-interactive authentication](https://spec.matrix.org/unstable/client-server-api/#user-interactive-authentication-api)
-  on the `_matrix/client/r0/login` endpoint (see [MSC2835](https://github.com/Sorunome/matrix-doc/blob/soru/uia-on-login/proposals/2835-uia-on-login.md)).
 - [`matrix_logout` (source)](plugins/modules/matrix_logout.py):
   Invalidates an access token.
 - [`matrix_notification` (source)](plugins/modules/matrix_notification.py):
