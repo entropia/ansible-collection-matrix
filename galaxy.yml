@@ -1,7 +1,7 @@
-namespace: famedly
+namespace: entropia
 name: matrix
 version: 0.2.2
-repository: https://github.com/famedly/ansible-collection-matrix
+repository: https://github.com/entropia/ansible-collection-matrix
 readme: README.md
 authors:
   - Jan Christian Grünhage <jan.christian@gruenhage.xyz>

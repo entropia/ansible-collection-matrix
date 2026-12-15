@@ -67,7 +67,7 @@ device_id:
 """
 import asyncio
 
-from ansible_collections.famedly.matrix.plugins.module_utils.matrix import (
+from ansible_collections.entropia.matrix.plugins.module_utils.matrix import (
     AnsibleNioModule,
 )
 

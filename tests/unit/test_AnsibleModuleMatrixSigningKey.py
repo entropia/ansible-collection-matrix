@@ -7,9 +7,9 @@ from tempfile import NamedTemporaryFile
 import pytest
 from _pytest.monkeypatch import MonkeyPatch
 
-from ansible_collections.famedly.matrix.plugins.module_utils import matrix
-from ansible_collections.famedly.matrix.plugins.modules import matrix_signing_key
-from ansible_collections.famedly.matrix.tests.unit.utils import (
+from ansible_collections.entropia.matrix.plugins.module_utils import matrix
+from ansible_collections.entropia.matrix.plugins.modules import matrix_signing_key
+from ansible_collections.entropia.matrix.tests.unit.utils import (
     AnsibleExitJson,
     AnsibleFailJson,
     set_module_args,

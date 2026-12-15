@@ -12,7 +12,7 @@ These are a few ansible modules for working with matrix rooms.
 ```yaml
 - hosts: localhost
   collections:
-    - famedly.matrix
+    - entropia.matrix
   gather_facts: false
   vars:
     matrix:

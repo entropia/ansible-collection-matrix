@@ -1,6 +1,4 @@
-# Ansible Collection - `famedly.matrix`
-
-![Matrix](https://img.shields.io/matrix/ansible-famedly:matrix.org)
+# Ansible Collection - `entropia.matrix`
 
 ## Modules
 

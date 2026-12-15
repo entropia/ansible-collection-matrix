@@ -1,4 +1,4 @@
-# `famedly.matrix.room
+# `entropia.matrix.room
 
 Create and manage common room settings.
 

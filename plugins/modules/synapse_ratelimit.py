@@ -84,7 +84,7 @@ from ansible.module_utils.basic import AnsibleModule, missing_required_lib
 import traceback
 
 try:
-    from ansible_collections.famedly.matrix.plugins.module_utils.synapse import (
+    from ansible_collections.entropia.matrix.plugins.module_utils.synapse import (
         AdminApi,
         Exceptions,
         HAS_REQUESTS,

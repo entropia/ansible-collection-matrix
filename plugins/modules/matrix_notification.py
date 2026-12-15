@@ -91,7 +91,7 @@ from ansible.module_utils.basic import missing_required_lib
 
 LIB_IMP_ERR = None
 try:
-    from ansible_collections.famedly.matrix.plugins.module_utils.matrix import (
+    from ansible_collections.entropia.matrix.plugins.module_utils.matrix import (
         AnsibleNioModule,
     )
     from nio import RoomSendResponse, RoomSendError

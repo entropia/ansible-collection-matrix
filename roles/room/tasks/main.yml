@@ -6,13 +6,13 @@
     token: "{{ matrix_admin_token }}"
 
 - name: Create room
-  famedly.matrix.matrix_room:
+  entropia.matrix.matrix_room:
     <<: *matrix_auth
     alias: "{{ matrix_room_alias }}"
   register: room_result
 
 - name: Set up room state
-  famedly.matrix.matrix_state:
+  entropia.matrix.matrix_state:
     <<: *matrix_auth
     room_id: "{{ room_result.room_id }}"
     event_type: "{{ state.event_type }}"

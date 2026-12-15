@@ -1,4 +1,4 @@
-# `famedly.matrix.standupbot`
+# `entropia.matrix.standupbot`
 
 Deploys a containerized instance of [standupbot](https://github.com/beeper/standupbot).
 

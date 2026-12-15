@@ -37,10 +37,10 @@ from nio import (
 )
 from nio.api import RoomVisibility, RoomPreset
 
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.utils.ClientSimulator import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.utils.ClientSimulator import (
     ClientSimulator,
 )
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.utils.RoomSimulator import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.utils.RoomSimulator import (
     RoomSimulator,
 )
 

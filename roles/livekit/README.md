@@ -111,7 +111,7 @@ livekit_log_sample: true # 'true' avoids duplicate log entries and improves perf
 
 ## Dependencies
 
-- famedly.base.redis
+- entropia.base.redis
 
 ## Example Playbook
 
@@ -122,11 +122,11 @@ livekit_log_sample: true # 'true' avoids duplicate log entries and improves perf
   tasks:
     - name: Set up a redis container for livekit
       ansible.builtin.import_role:
-        name: famedly.base.redis
+        name: entropia.base.redis
       when: livekit_redis_enabled | bool
     - name: Set up livekit and lk-jwt-service containers
       ansible.builtin.import_role:
-        name: famedly.matrix.livekit
+        name: entropia.matrix.livekit
 ```
 
 Author Information

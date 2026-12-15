@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import Optional, Union
 from nio import LoginResponse, LoginError, LogoutResponse, LogoutError
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.MatrixNioBase import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.MatrixNioBase import (
     MatrixNioBase,
 )
 

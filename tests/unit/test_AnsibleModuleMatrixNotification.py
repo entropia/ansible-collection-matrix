@@ -5,17 +5,17 @@ import types
 import pytest
 from _pytest.monkeypatch import MonkeyPatch
 
-from ansible_collections.famedly.matrix.plugins.module_utils import matrix
-from ansible_collections.famedly.matrix.plugins.modules import matrix_notification
+from ansible_collections.entropia.matrix.plugins.module_utils import matrix
+from ansible_collections.entropia.matrix.plugins.modules import matrix_notification
 
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.MatrixNioBase import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.MatrixNioBase import (
     MatrixNioBase,
 )
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.MatrixNioSuccess import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.MatrixNioSuccess import (
     MatrixNioSuccess,
 )
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.room import failure
-from ansible_collections.famedly.matrix.tests.unit.utils import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.room import failure
+from ansible_collections.entropia.matrix.tests.unit.utils import (
     AnsibleExitJson,
     AnsibleFailJson,
     assert_expression,

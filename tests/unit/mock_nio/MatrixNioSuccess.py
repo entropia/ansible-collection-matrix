@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from abc import ABC
 
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.MatrixNioBase import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.MatrixNioBase import (
     MatrixNioBase,
 )
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.client.ClientSuccess import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.client.ClientSuccess import (
     ClientSuccess,
 )
-from ansible_collections.famedly.matrix.tests.unit.mock_nio.room.RoomSuccess import (
+from ansible_collections.entropia.matrix.tests.unit.mock_nio.room.RoomSuccess import (
     RoomSuccess,
 )
 
