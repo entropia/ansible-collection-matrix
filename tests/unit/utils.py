@@ -29,6 +29,7 @@ def set_module_args(args, check_mode=False, diff=False):
 
     args = json.dumps({"ANSIBLE_MODULE_ARGS": args})
     basic._ANSIBLE_ARGS = to_bytes(args)
+    basic._ANSIBLE_PROFILE = "legacy"
 
 
 def exit_json(*args, **kwargs):
