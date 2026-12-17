@@ -59,7 +59,9 @@
         src: "/tmp/element-v{{ element_version }}.tar.gz"
         dest: "{{ element_webapp_dir }}"
         remote_src: true
-      when: element_tarball_verification.rc == 0
+      when:
+        - not ansible_check_mode
+        - element_tarball_verification.rc == 0
 
     - name: Clean temporary gpg directory
       file:
