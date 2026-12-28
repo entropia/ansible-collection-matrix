@@ -67,7 +67,7 @@ livekit_config_basic:
     enabled: true
     udp_port: "{{ livekit_turn_port }}"
   keys:
-    secret: "{{ livekit_secret_key }}"
+    secret: "{{ livekit_api_key_secret }}"
   prometheus:
     port: "{{ livekit_metrics_port }}"
 livekit_config_redis:
@@ -120,7 +120,7 @@ livekit_jwt_service_container_image_name: "lk-jwt-service"
 livekit_jwt_service_container_labels: {}
 livekit_jwt_service_container_env_base:
   LIVEKIT_KEY: "secret"
-  LIVEKIT_SECRET: "{{ livekit_secret_key }}"
+  LIVEKIT_SECRET: "{{ livekit_api_key_secret }}"
   LIVEKIT_URL: "{{ livekit_url }}"
 livekit_jwt_service_homeserver_allowlist: []
 livekit_jwt_service_container_hs_allowlist:
