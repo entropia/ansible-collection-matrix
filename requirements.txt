@@ -1,2 +1,2 @@
-matrix-nio~=0.19.0
+matrix-nio~=0.26.0
 signedjson~=1.1.4
