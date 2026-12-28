@@ -45,6 +45,7 @@
     command: "{{ livekit_container_command }}"
     env: "{{ livekit_container_env | default(omit, true) }}"
     user: "{{ livekit_container_user | default(omit, true) }}"
+    labels: "{{ livekit_container_labels }}"
     volumes: "{{ livekit_container_combined_volumes | default(omit, true) }}"
     network_mode: "{{ livekit_container_network_mode | default(omit, true) }}"
     restart_policy: unless-stopped
@@ -55,6 +56,7 @@
     name: "{{ livekit_jwt_service_container_name }}"
     image: "{{ livekit_jwt_service_container_image_reference }}"
     env: "{{ livekit_jwt_service_container_env }}"
+    labels: "{{ livekit_jwt_service_container_labels }}"
     ports: "{{ livekit_jwt_service_container_ports | default(omit, true) }}"
     network_mode: "{{ livekit_jwt_service_container_network_mode | default(omit, true) }}"
     restart_policy: unless-stopped

@@ -5,9 +5,8 @@ optionally in combination with a redis database.
 
 ## Requirements
 
-A working docker installation `enable_docker: true` is required in order to generate 
-the config files for LiveKit, as well as Let's Encrypt (`enable_lego: true`) and Traefik 
-(`enable_traefik: true`).
+A working docker installation `enable_docker: true` is required, and a reverse proxy,
+see [below](#network).
 
 ## Variables
 
@@ -17,64 +16,10 @@ The following mandatory variables have to be declared in the inventory on a per-
 
 ```yaml
 enable_livekit: true
-livekit_turnserver_domain: # the fqdn for the livekit TURN server
+livekit_domain: # the fqdn for livekit
 livekit_redis_enabled: # boolean value, defining if a redis database shall be created for livekit
 livekit_jwt_service_container_enabled: # boolean value, for toggling the lk-jwt-service on / off
 livekit_jwt_service_homeserver_allowlist: # optional list of domains or wildcard domains allowed to generate JWT tokens for livekit
-```
-
-A second domain record for the TURN server is needed, 
-additionally to the `livekit_domain` (in the host_vars):
-
-```yaml
-livekit_domain: "{{ famedly_instance_domain }}"
-livekit_turnserver_domain: "turn.dev.famedly.de"
-```
-
-Both domains must be included in the SAN list of the Let's Encrypt TLS
-certificate (in the group_vars):
-
-```yaml
-lego_certificate:
-  domains:
-    - "{{ famedly_instance_domain }}"
-    - "{{ livekit_turnserver_domain }}"
-  email: "{{ famedly_acme_email }}"
-```
-
-Also, there needs to be a CNAME record for the additional 
-domain (which can be found in group_vars/all/dns.yml):
-
-```yaml
-dns_cnames:
-  - type: CNAME
-    name: "{{ livekit_turnserver_domain }}."
-    content: "{{ famedly_instance_domain }}."
-    ttl: 3600
-    when: "{{ enable_livekit|default(false) }}"
-```
-
-Additional `ufw` ACLs are defined in the group vars:
-
-```yaml
-famedly_firewall_per_host_allowlist:
-  - service: webrtc-tcp
-    port: 7881
-    proto: tcp
-  - service: turn-udp
-    port: 3478
-    proto: udp
-  - service: webrtc-udp
-    port: '50000:60000'
-    proto: udp
-```
-
-"traefik" is required as a reverse proxy by setting `enable_traefik: true` (in the host_vars)
-and including the correct router configuration in the group_vars:
-
-```yaml
-traefik_dynamic_extra_configs:
-  - "livekit-router" # the livekit-router is always required for traefik to work properly
 ```
 
 If one decides to use Redis in combination with LiveKit by setting `livekit_redis_enabled: true` as 
@@ -95,7 +40,6 @@ livekit_ws_port: 7880
 livekit_rtc_port: 7881
 livekit_rtc_udp_port_start: 50000
 livekit_rtc_udp_port_end: 60000
-livekit_turns_port: 5349
 livekit_turn_port: 3478
 livekit_redis_port: 6379
 livekit_jwt_service_external_port: 8888
@@ -109,6 +53,15 @@ be overwritten using the group_vars or on a per-host basis):
 livekit_log_level: "info" # can be debug, info, warn or error
 livekit_log_sample: true # 'true' avoids duplicate log entries and improves performance: https://github.com/uber-go/zap/blob/master/FAQ.md#why-sample-application-logs
 ```
+
+## Network
+
+| Public URL                                  | Upstream                              |
+| ------------------------------------------- | ------------------------------------- |
+| `https://{{ livekit_domain }}/`             | `http://127.0.0.1:7880/` (WebSockets) |
+| `https://{{ livekit_domain }}/livekit/jwt/` | `http://127.0.0.1:8888/`              |
+
+7881/tcp, 3478/udp and 50000-60000/udp have to be reachable directly.
 
 ## Dependencies
 

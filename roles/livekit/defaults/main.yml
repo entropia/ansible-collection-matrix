@@ -3,8 +3,7 @@ livekit_version: "1.14.1"
 livekit_jwt_service_version: ""
 livekit_jwt_service_container_image_tag: "latest"
 livekit_jwt_service_container_enabled: false
-livekit_domain: "{{ famedly_instance_domain }}"
-livekit_turnserver_domain: ~
+livekit_url: "wss://{{ livekit_domain }}"
 livekit_log_level: "info"
 livekit_log_sample: true
 livekit_metrics_port: 6789
@@ -13,7 +12,6 @@ livekit_ws_port: 7880
 livekit_rtc_port: 7881
 livekit_rtc_udp_port_start: 50000
 livekit_rtc_udp_port_end: 60000
-livekit_turns_port: 5349
 livekit_turn_port: 3478
 livekit_redis_port: 6379
 livekit_jwt_service_external_port: 8888
@@ -67,10 +65,7 @@ livekit_config_basic:
       allow_pause: true
   turn:
     enabled: true
-    domain: "{{ livekit_turnserver_domain }}"
-    tls_port: "{{ livekit_turns_port }}"
     udp_port: "{{ livekit_turn_port }}"
-    external_tls: true
   keys:
     secret: "{{ livekit_secret_key }}"
   prometheus:
@@ -102,6 +97,7 @@ livekit_container_preset_volumes:
 livekit_container_combined_volumes: >-
   {{ livekit_container_preset_volumes + livekit_container_volumes }}
 livekit_container_network_mode: "host"
+livekit_container_labels: {}
 livekit_jwt_service_container_name: "jwt-service"
 livekit_jwt_service_container_image_reference: >-
   {{
@@ -121,10 +117,11 @@ livekit_jwt_service_container_image_repository: >-
   }}
 livekit_jwt_service_container_image_registry: "registry.famedly.net/docker-oss"
 livekit_jwt_service_container_image_name: "lk-jwt-service"
+livekit_jwt_service_container_labels: {}
 livekit_jwt_service_container_env_base:
   LIVEKIT_KEY: "secret"
   LIVEKIT_SECRET: "{{ livekit_secret_key }}"
-  LIVEKIT_URL: "wss://{{ livekit_domain }}"
+  LIVEKIT_URL: "{{ livekit_url }}"
 livekit_jwt_service_homeserver_allowlist: []
 livekit_jwt_service_container_hs_allowlist:
   HS_ALLOWLIST: "{{ livekit_jwt_service_homeserver_allowlist | join(',') }}"
