@@ -11,14 +11,14 @@
     name: "{{ livekit_container_image_reference }}"
     state: present
     source: pull
-    force_source: true
+    force_source: "{{ livekit_container_image_tag | default('', true) | length > 0 }}"
 
 - name: Ensure lk-jwt-service container image is present
   community.docker.docker_image:
     name: "{{ livekit_jwt_service_container_image_reference }}"
     state: present
     source: pull
-    force_source: true
+    force_source: "{{ livekit_jwt_service_container_image_tag | default('', true) | length > 0 }}"
   when: livekit_jwt_service_container_enabled
 
 - name: Ensure livekit config directory exists
