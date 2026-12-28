@@ -25,7 +25,7 @@
   file:
     path: "{{ livekit_config_path }}"
     state: directory
-    mode: "0744"
+    mode: "0755"
 
 - name: Ensure livekit config.json is up to date
   ansible.builtin.copy:
@@ -35,6 +35,15 @@
     group: "{{ livekit_user_info.group | default(livekit_user) }}"
     mode: "0640"
   notify: restart-livekit
+
+- name: Ensure application service registration for the homeserver is up to date
+  ansible.builtin.copy:
+    content: "{{ livekit_jwt_service_registration | to_nice_yaml }}"
+    dest: "{{ livekit_jwt_service_registration_file }}"
+    owner: root
+    group: "{{ livekit_user_info.group | default(livekit_user) }}"
+    mode: "0640"
+  when: livekit_jwt_service_container_enabled
 
 - name: 'Ensure livekit container is running: {{ livekit_container_name }}'
   community.docker.docker_container:
@@ -53,7 +62,7 @@
   community.docker.docker_container:
     name: "{{ livekit_jwt_service_container_name }}"
     image: "{{ livekit_jwt_service_container_image_reference }}"
-    env: "{{ livekit_jwt_service_container_env }}"
+    env: "{{ livekit_jwt_service_container_env_complete }}"
     labels: "{{ livekit_jwt_service_container_labels }}"
     ports: "{{ livekit_jwt_service_container_ports | default(omit, true) }}"
     network_mode: "{{ livekit_jwt_service_container_network_mode | default(omit, true) }}"

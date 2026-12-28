@@ -1,9 +1,9 @@
 ---
 livekit_version: "1.14.1"
-livekit_jwt_service_version: ""
-livekit_jwt_service_container_image_tag: "latest"
+livekit_jwt_service_version: "0.11.0"
 livekit_jwt_service_container_enabled: false
 livekit_url: "wss://{{ livekit_domain }}"
+livekit_api_key_name: "livekit"
 livekit_log_level: "info"
 livekit_log_sample: true
 livekit_metrics_port: 6789
@@ -14,7 +14,7 @@ livekit_rtc_udp_port_start: 50000
 livekit_rtc_udp_port_end: 60000
 livekit_turn_port: 3478
 livekit_redis_port: 6379
-livekit_jwt_service_external_port: 8888
+livekit_jwt_service_bind: "127.0.0.1:8888"
 livekit_user: "livekit"
 livekit_container_image_reference: >-
   {{
@@ -66,8 +66,7 @@ livekit_config_basic:
   turn:
     enabled: true
     udp_port: "{{ livekit_turn_port }}"
-  keys:
-    secret: "{{ livekit_api_key_secret }}"
+  keys: "{{ {livekit_api_key_name: livekit_api_key_secret} }}"
   prometheus:
     port: "{{ livekit_metrics_port }}"
 livekit_config_redis:
@@ -83,11 +82,20 @@ livekit_config_redis:
     sentinel_addresses: []
     cluster_addresses: []
     max_redirects: null
+livekit_config_jwt_service:
+  room:
+    # Only lk-jwt-service may create rooms, after checking Matrix room membership
+    auto_create: false
+  webhook:
+    api_key: "{{ livekit_api_key_name }}"
+    urls:
+      - "http://{{ livekit_jwt_service_bind }}/sfu_webhook"
 livekit_config: {}
 livekit_config_complete: >-
   {{
     livekit_config_basic
     | combine(livekit_config_redis if (livekit_redis_enabled | bool) else {}, recursive=True)
+    | combine(livekit_config_jwt_service if (livekit_jwt_service_container_enabled | bool) else {}, recursive=True)
     | combine(livekit_config, recursive=True)
   }}
 livekit_container_name: "livekit"
@@ -103,7 +111,7 @@ livekit_jwt_service_container_image_reference: >-
   {{
     livekit_jwt_service_container_image_repository
     + ':'
-    + livekit_jwt_service_container_image_tag | default('v' + livekit_jwt_service_version)
+    + livekit_jwt_service_container_image_tag | default(livekit_jwt_service_version)
   }}
 livekit_jwt_service_container_image_repository: >-
   {{
@@ -115,20 +123,37 @@ livekit_jwt_service_container_image_repository: >-
     + livekit_jwt_service_container_image_namespace | default('')
     + livekit_jwt_service_container_image_name
   }}
-livekit_jwt_service_container_image_registry: "registry.famedly.net/docker-oss"
+livekit_jwt_service_container_image_registry: "ghcr.io"
+livekit_jwt_service_container_image_namespace: "element-hq/"
 livekit_jwt_service_container_image_name: "lk-jwt-service"
+livekit_jwt_service_container_network_mode: "host"
 livekit_jwt_service_container_labels: {}
+livekit_jwt_service_remote_can_publish_homeservers: []
+livekit_jwt_service_container_env: {}
 livekit_jwt_service_container_env_base:
-  LIVEKIT_KEY: "secret"
+  LIVEKIT_KEY: "{{ livekit_api_key_name }}"
   LIVEKIT_SECRET: "{{ livekit_api_key_secret }}"
   LIVEKIT_URL: "{{ livekit_url }}"
-livekit_jwt_service_homeserver_allowlist: []
-livekit_jwt_service_container_hs_allowlist:
-  HS_ALLOWLIST: "{{ livekit_jwt_service_homeserver_allowlist | join(',') }}"
-livekit_jwt_service_container_env: >-
-  {{ livekit_jwt_service_container_env_base
-    | combine(livekit_jwt_service_container_hs_allowlist
-    if (livekit_jwt_service_homeserver_allowlist != []) else {}, recursive=True)
-  }}
-livekit_jwt_service_container_ports:
-  - "127.0.0.1:{{ livekit_jwt_service_external_port }}:8080"
+  LIVEKIT_JWT_BIND: "{{ livekit_jwt_service_bind }}"
+  LIVEKIT_HS_SERVER_NAME: "{{ matrix_server_name }}"
+  LIVEKIT_CS_API_URL_OVERRIDES: "{{ matrix_server_name }}={{ livekit_jwt_service_homeserver_url }}"
+  LIVEKIT_AS_TOKEN: "{{ livekit_jwt_service_as_token }}"
+  LIVEKIT_HS_TOKEN: "{{ livekit_jwt_service_hs_token }}"
+  LIVEKIT_REMOTE_CAN_PUBLISH_HOMESERVERS: "{{ livekit_jwt_service_remote_can_publish_homeservers | join(',') }}"
+livekit_jwt_service_container_env_complete: >-
+  {{ livekit_jwt_service_container_env_base | combine(livekit_jwt_service_container_env) }}
+livekit_jwt_service_homeserver_url: "http://127.0.0.1:8008"
+livekit_jwt_service_registration_file: "{{ livekit_config_path }}/lk-jwt-service-registration.yaml"
+livekit_jwt_service_registration:
+  id: lk-jwt-service
+  as_token: "{{ livekit_jwt_service_as_token }}"
+  hs_token: "{{ livekit_jwt_service_hs_token }}"
+  sender_localpart: _lk_jwt_service
+  namespaces:
+    users:
+      - exclusive: false
+        regex: ".*"
+  url: ~
+  io.element.msc4502.scopes: ["urn:matrix:client:io.element.msc4502:rooms:is_joined"]
+  io.element.msc4512.proxy_prefix: "rtc/livekit"
+  io.element.msc4512.proxy_url: "http://{{ livekit_jwt_service_bind }}"

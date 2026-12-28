@@ -19,7 +19,11 @@ enable_livekit: true
 livekit_domain: # the fqdn for livekit
 livekit_redis_enabled: # boolean value, defining if a redis database shall be created for livekit
 livekit_jwt_service_container_enabled: # boolean value, for toggling the lk-jwt-service on / off
-livekit_jwt_service_homeserver_allowlist: # optional list of domains or wildcard domains allowed to generate JWT tokens for livekit
+
+# only with lk-jwt-service
+matrix_server_name: # the homeserver's server_name
+livekit_jwt_service_as_token: # random
+livekit_jwt_service_hs_token: # random
 ```
 
 If one decides to use Redis in combination with LiveKit by setting `livekit_redis_enabled: true` as 
@@ -42,7 +46,6 @@ livekit_rtc_udp_port_start: 50000
 livekit_rtc_udp_port_end: 60000
 livekit_turn_port: 3478
 livekit_redis_port: 6379
-livekit_jwt_service_external_port: 8888
 livekit_metrics_port: 6789
 ```
 
@@ -62,6 +65,33 @@ livekit_log_sample: true # 'true' avoids duplicate log entries and improves perf
 | `https://{{ livekit_domain }}/livekit/jwt/` | `http://127.0.0.1:8888/`              |
 
 7881/tcp, 3478/udp and 50000-60000/udp have to be reachable directly.
+
+## Synapse
+
+lk-jwt-service needs synapse 1.167.0 or later:
+
+```yaml
+matrix_synapse_appservice_groups: [livekit]
+matrix_synapse_extra_config:
+  app_service_config_files:
+    - /opt/livekit/lk-jwt-service-registration.yaml
+  experimental_features:
+    msc4143_enabled: true
+    msc4502_enabled: true
+    msc4512_enabled: true
+  max_event_delay_duration: 24h
+  matrix_rtc:
+    advertise_msc4195_stable: true
+    transports:
+      - type: m.livekit
+        url: "{{ livekit_url }}"
+        livekit_service_url: "https://{{ livekit_domain }}/livekit/jwt"
+      - type: livekit # older clients
+        url: "{{ livekit_url }}"
+        livekit_service_url: "https://{{ livekit_domain }}/livekit/jwt"
+```
+
+Restart synapse when the registration changes.
 
 ## Dependencies
 
