@@ -2,11 +2,16 @@
 matrix_synapse_docker_volumes: "{{ matrix_synapse_base_docker_volumes + matrix_synapse_extra_docker_volumes }}"
 matrix_synapse_base_docker_volumes:
   - "{{ matrix_synapse_config.media_store_path }}:{{ matrix_synapse_config.media_store_path }}"
-  - "{{ matrix_synapse_config.uploads_path }}:{{ matrix_synapse_config.uploads_path }}"
   - "{{ matrix_synapse_base_path }}/homeserver.yaml:{{ matrix_synapse_base_path }}/homeserver.yaml"
   - "{{ matrix_synapse_base_path }}/log.config:{{ matrix_synapse_base_path }}/log.config"
   - "{{ matrix_synapse_base_path }}/tls:{{ matrix_synapse_base_path }}/tls"
-matrix_synapse_config: "{{ matrix_synapse_base_config | combine(matrix_synapse_extra_config, recursive=True) }}"
+matrix_synapse_config: >-
+  {{
+    matrix_synapse_base_config
+    | combine(matrix_synapse_redis_config if (matrix_synapse_redis_enabled | bool) else {})
+    | combine(matrix_synapse_tls_config if matrix_synapse_tls_cert is defined else {})
+    | combine(matrix_synapse_extra_config, recursive=True)
+  }}
 matrix_synapse_log_config: "{{ matrix_synapse_base_log_config | combine(matrix_synapse_extra_log_config, recursive=True) }}"
 
 # Worker-specific config
@@ -83,43 +88,11 @@ matrix_synapse_base_log_config:
 matrix_synapse_base_config:
   server_name: "{{ matrix_server_name }}"
   public_baseurl: "{{ matrix_synapse_public_baseurl }}"
-  tls_certificate_path: "{{ matrix_synapse_base_path }}/tls/{{ matrix_server_name }}.crt"
-  tls_private_key_path: "{{ matrix_synapse_base_path }}/tls/{{ matrix_server_name }}.key"
-  acme:
-    enabled: false
-    url: https://acme-v01.api.letsencrypt.org/directory
-    port: 80
-    bind_addresses: ['::', '0.0.0.0']
-    reprovision_threshold: 30
-  no_tls: false
-  tls_fingerprints: []
-  soft_file_limit: 0
-  use_presence: true
   listeners:
-    - port: 8448
-      bind_addresses:
-        - '::'
-        - '0.0.0.0'
-      type: http
-      tls: true
-      x_forwarded: false
-      resources:
-        - names: [client]
-          compress: true
-        - names: [federation]
-          compress: false
     - port: 8008
-      tls: false
-      bind_addresses:
-        - '::'
-        - '0.0.0.0'
       type: http
-      x_forwarded: false
       resources:
-        - names: [client]
-          compress: true
-        - names: [federation]
-          compress: false
+        - names: [client, federation]
   database:
     name: "psycopg2"
     args:
@@ -127,84 +100,24 @@ matrix_synapse_base_config:
       password: "{{ matrix_synapse_pg_pass }}"
       database: "{{ matrix_synapse_pg_db }}"
       host: "{{ matrix_synapse_pg_host }}"
-      cp_min: 5
-      cp_max: 10
-  redis:
-    enabled: "{{ matrix_synapse_redis_enabled }}"
-    host: "{{ matrix_synapse_redis_host }}"
-    port: "{{ matrix_synapse_redis_port }}"
-    password: "{{ matrix_synapse_redis_pass }}"
   log_config: "{{ matrix_synapse_base_path }}/log.config"
-  event_cache_size: "10K"
   media_store_path: "{{ matrix_synapse_base_path }}/media_store"
-  uploads_path: "{{ matrix_synapse_base_path }}/uploads"
-  max_upload_size: "120M"
-  max_image_pixels: "32M"
-  dynamic_thumbnails: false
-  thumbnail_sizes:
-    - width: 32
-      height: 32
-      method: crop
-    - width: 96
-      height: 96
-      method: crop
-    - width: 320
-      height: 240
-      method: scale
-    - width: 640
-      height: 480
-      method: scale
-    - width: 800
-      height: 600
-      method: scale
-  url_preview_enabled: true
-  url_preview_ip_range_blacklist:
-    - '127.0.0.0/8'
-    - '10.0.0.0/8'
-    - '172.16.0.0/12'
-    - '192.168.0.0/16'
-    - '100.64.0.0/10'
-    - '169.254.0.0/16'
-    - '::1/128'
-    - 'fe80::/64'
-    - 'fc00::/7'
-  url_preview_url_blacklist:
-    - username: '*'
-    - netloc: 'google.com'
-    - netloc: '*.google.com'
-    - netloc: 'twitter.com'
-    - netloc: '*.twitter.com'
-    - netloc: 't.co'
-    - netloc: '*.t.co'
-  max_spider_size: "10M"
-  enable_registration: false
   registration_shared_secret: >-
     {{ registration_shared_secret_file.content | b64decode }}
   form_secret: "{{ form_secret_file.content | b64decode }}"
-  bcrypt_rounds: 12
-  allow_guest_access: false
-  trusted_third_party_id_servers:
-    - matrix.org
-    - vector.im
-  autocreate_auto_join_rooms: true
+  macaroon_secret_key: "{{ macaroon_file.content | b64decode }}"
+  signing_key_path: "{{ matrix_synapse_signing_key_path }}"
   enable_metrics: "{{ matrix_synapse_metrics_enabled }}"
   report_stats: "{{ matrix_synapse_report_stats }}"
-  app_service_config_files: []
-  track_appservice_user_ips: false
-  macaroon_secret_key: "{{ macaroon_file.content | b64decode }}"
-  expire_access_token: false
-  signing_key_path: "{{ matrix_synapse_signing_key_path }}"
-  old_signing_keys: {}
-  key_refresh_interval: "1d" # 1 Day.
-  password_config:
+matrix_synapse_redis_config:
+  redis:
     enabled: true
-  push:
-    include_content: false
-  enable_group_creation: true
-  alias_creation_rules:
-    - user_id: "*"
-      alias: "*"
-      action: allow
+    host: "{{ matrix_synapse_redis_host }}"
+    port: "{{ matrix_synapse_redis_port }}"
+    password: "{{ matrix_synapse_redis_pass }}"
+matrix_synapse_tls_config:
+  tls_certificate_path: "{{ matrix_synapse_base_path }}/tls/{{ matrix_server_name }}.crt"
+  tls_private_key_path: "{{ matrix_synapse_base_path }}/tls/{{ matrix_server_name }}.key"
 matrix_synapse_docker_labels_complete: "{{ matrix_synapse_docker_labels_base | combine(matrix_synapse_docker_labels) }}"
 matrix_synapse_docker_labels_base:
   version: "{{ matrix_synapse_container_image_tag | default(matrix_synapse_version) }}"

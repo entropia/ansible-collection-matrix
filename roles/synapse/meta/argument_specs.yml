@@ -1,0 +1,116 @@
+---
+argument_specs:
+  main:
+    short_description: Deploys the matrix homeserver synapse
+    options:
+      matrix_server_name:
+        type: str
+        required: true
+        description: The homeserver's `server_name`. Can't be changed later.
+      matrix_synapse_report_stats:
+        type: bool
+        required: true
+        description: Whether to report usage statistics to matrix.org.
+      matrix_synapse_pg_host:
+        type: str
+        required: true
+      matrix_synapse_pg_user:
+        type: str
+        required: true
+      matrix_synapse_pg_pass:
+        type: str
+        required: true
+        no_log: true
+      matrix_synapse_pg_db:
+        type: str
+        required: true
+      matrix_synapse_public_baseurl:
+        type: str
+      matrix_synapse_extra_config:
+        type: dict
+        description: Merged over the generated homeserver.yaml. Lists are replaced.
+      matrix_synapse_extra_log_config:
+        type: dict
+      matrix_synapse_appservice_groups:
+        type: list
+        elements: str
+        description: Groups synapse is added to, to read the registrations of application services.
+      matrix_synapse_tls_cert:
+        type: str
+        description: Certificate chain in PEM format, for listeners with TLS.
+      matrix_synapse_tls_key:
+        type: str
+        no_log: true
+        description: Private key in PEM format, for listeners with TLS.
+      matrix_synapse_version:
+        type: str
+        description: Version to deploy, without a leading `v`.
+      matrix_synapse_unstable:
+        type: bool
+        description: Whether to deploy release candidates too.
+      matrix_synapse_deployment_method:
+        type: str
+        choices: [pip, docker]
+      matrix_synapse_supervision_method:
+        type: str
+        choices: [systemd, docker]
+        description: Has to be `docker` if the deployment method is.
+      matrix_synapse_base_path:
+        type: str
+        description: Directory for the config, media, and with pip also the virtualenv.
+      matrix_synapse_secrets_path:
+        type: str
+      matrix_synapse_signing_key_path:
+        type: str
+        description: Path of the signing key. Generated if it doesn't exist.
+      matrix_synapse_log_days_keep:
+        type: int
+      matrix_synapse_docker_networks:
+        type: list
+        elements: dict
+      matrix_synapse_docker_ports:
+        type: list
+        elements: str
+      matrix_synapse_docker_labels:
+        type: dict
+      matrix_synapse_docker_env:
+        type: dict
+      matrix_synapse_extra_docker_volumes:
+        type: list
+        elements: str
+      matrix_synapse_metrics_enabled:
+        type: bool
+        description: Whether to collect metrics. Serving them needs a listener in `matrix_synapse_extra_config`.
+      matrix_synapse_redis_enabled:
+        type: bool
+        description: Whether to use Redis. Required for workers.
+      matrix_synapse_redis_host:
+        type: str
+      matrix_synapse_redis_port:
+        type: int
+      matrix_synapse_redis_pass:
+        type: str
+        no_log: true
+      matrix_synapse_workers_enabled:
+        type: bool
+        description: Whether to deploy workers, and a replication listener for them.
+      matrix_synapse_workers_client:
+        type: int
+      matrix_synapse_workers_federation_in:
+        type: int
+      matrix_synapse_workers_federation_out:
+        type: int
+      matrix_synapse_workers_media:
+        type: int
+      matrix_synapse_worker_push:
+        type: bool
+      matrix_synapse_worker_appservice:
+        type: bool
+      matrix_synapse_worker_user_search:
+        type: bool
+      matrix_synapse_worker_replication_port:
+        type: int
+      matrix_synapse_worker_metrics_enabled:
+        type: bool
+      matrix_synapse_worker_metrics_port:
+        type: int

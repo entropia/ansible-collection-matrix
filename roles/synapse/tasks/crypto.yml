@@ -12,13 +12,9 @@
   tags: ['deploy', 'deploy-synapse']
 
 - name: Write server's certificate and private key
-  when: not matrix_synapse_config.no_tls
+  when: matrix_synapse_tls_cert is defined
   tags: ['deploy', 'deploy-synapse']
   block:
-    - name: Create DH parameters
-      community.crypto.openssl_dhparam:
-        path: "{{ matrix_synapse_dh_path }}"
-        owner: synapse
     - name: Write certificate
       copy:
         content: "{{ matrix_synapse_tls_cert }}"
