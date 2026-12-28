@@ -12,6 +12,7 @@ the config files for LiveKit, as well as Let's Encrypt (`enable_lego: true`) and
 ## Variables
 
 See [defaults](defaults/main.yml) for default variables.
+`livekit_config` is merged over the generated LiveKit config.
 The following mandatory variables have to be declared in the inventory on a per-host basis:
 
 ```yaml

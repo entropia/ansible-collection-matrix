@@ -88,8 +88,13 @@ livekit_config_redis:
     sentinel_addresses: []
     cluster_addresses: []
     max_redirects: null
+livekit_config: {}
 livekit_config_complete: >-
-  {{ livekit_config_basic | combine(livekit_config_redis if (livekit_redis_enabled | bool) else []) }}
+  {{
+    livekit_config_basic
+    | combine(livekit_config_redis if (livekit_redis_enabled | bool) else {}, recursive=True)
+    | combine(livekit_config, recursive=True)
+  }}
 livekit_container_name: "livekit"
 livekit_container_volumes: []
 livekit_container_preset_volumes:
