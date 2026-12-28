@@ -4,16 +4,6 @@ livekit_jwt_service_version: "0.11.0"
 livekit_jwt_service_container_enabled: false
 livekit_url: "wss://{{ livekit_domain }}"
 livekit_api_key_name: "livekit"
-livekit_log_level: "info"
-livekit_log_sample: true
-livekit_metrics_port: 6789
-livekit_redis_enabled: false
-livekit_ws_port: 7880
-livekit_rtc_port: 7881
-livekit_rtc_udp_port_start: 50000
-livekit_rtc_udp_port_end: 60000
-livekit_turn_port: 3478
-livekit_redis_port: 6379
 livekit_jwt_service_bind: "127.0.0.1:8888"
 livekit_user: "livekit"
 livekit_container_image_reference: >-
@@ -40,48 +30,15 @@ livekit_config_file: "livekit.yaml"
 livekit_container_config: "/etc/livekit.yaml"
 livekit_container_command: "--config {{ livekit_container_config }}"
 livekit_config_basic:
-  port: "{{ livekit_ws_port }}"
-  logging:
-    level: "{{ livekit_log_level }}"
-    json: true
-    sample: "{{ livekit_log_sample }}"
   bind_addresses:
     - "127.0.0.1"
-  room:
-    enabled_codecs:
-      - mime: audio/opus
-      - mime: audio/red
-      - mime: video/vp8
-      - mime: video/h264
-      - mime: video/vp9
-      - mime: video/av1
   rtc:
-    tcp_port: "{{ livekit_rtc_port }}"
-    port_range_start: "{{ livekit_rtc_udp_port_start }}"
-    port_range_end: "{{ livekit_rtc_udp_port_end }}"
-    use_external_ip: true
-    congestion_control:
-      enabled: true
-      allow_pause: true
+    port_range_start: 50000
+    port_range_end: 60000
   turn:
     enabled: true
-    udp_port: "{{ livekit_turn_port }}"
+    udp_port: 3478
   keys: "{{ {livekit_api_key_name: livekit_api_key_secret} }}"
-  prometheus:
-    port: "{{ livekit_metrics_port }}"
-livekit_config_redis:
-  redis:
-    address: "127.0.0.1:{{ livekit_redis_port }}"
-    username: ""
-    password: ""
-    db: 0
-    use_tls: false
-    sentinel_master_name: ""
-    sentinel_username: ""
-    sentinel_password: ""
-    sentinel_addresses: []
-    cluster_addresses: []
-    max_redirects: null
 livekit_config_jwt_service:
   room:
     # Only lk-jwt-service may create rooms, after checking Matrix room membership
@@ -94,7 +51,6 @@ livekit_config: {}
 livekit_config_complete: >-
   {{
     livekit_config_basic
-    | combine(livekit_config_redis if (livekit_redis_enabled | bool) else {}, recursive=True)
     | combine(livekit_config_jwt_service if (livekit_jwt_service_container_enabled | bool) else {}, recursive=True)
     | combine(livekit_config, recursive=True)
   }}
