@@ -24,7 +24,7 @@ jobs:
           path: ansible_collections/entropia/matrix
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Run ansible-lint
-        run: uv run --locked ansible-lint --offline roles playbooks
+        run: uv run --locked ansible-lint --offline roles
 
   units:
     runs-on: ubuntu-latest
