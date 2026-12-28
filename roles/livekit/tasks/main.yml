@@ -34,9 +34,7 @@
     owner: "{{ livekit_user_info.uid | default(livekit_user) }}"
     group: "{{ livekit_user_info.group | default(livekit_user) }}"
     mode: "0640"
-  notify:
-    - restart-livekit
-    - restart-jwt-service
+  notify: restart-livekit
 
 - name: 'Ensure livekit container is running: {{ livekit_container_name }}'
   community.docker.docker_container:
