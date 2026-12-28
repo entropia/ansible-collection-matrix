@@ -93,7 +93,6 @@ matrix_synapse_base_config:
     reprovision_threshold: 30
   no_tls: false
   tls_fingerprints: []
-  pid_file: "{{ matrix_synapse_base_path }}/synapse.pid"
   soft_file_limit: 0
   use_presence: true
   listeners:
