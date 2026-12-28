@@ -1,0 +1,33 @@
+---
+mas_version: "1.31.1"
+mas_container_image_reference: >-
+  {{
+    mas_container_image_repository
+    + ':'
+    + mas_container_image_tag | default(mas_version)
+  }}
+mas_container_image_repository: >-
+  {{
+    (
+      container_registries[mas_container_image_registry]
+      | default(mas_container_image_registry)
+    )
+    + '/'
+    + mas_container_image_namespace
+    + mas_container_image_name
+  }}
+mas_container_image_registry: "ghcr.io"
+mas_container_image_namespace: "element-hq/"
+mas_container_image_name: "matrix-authentication-service"
+mas_user: "mas"
+mas_base_path: "/opt/mas/{{ mas_name }}"
+mas_container_name: "mas-{{ mas_name }}"
+mas_container_network_mode: ~
+mas_container_networks: ~
+mas_container_labels: {}
+mas_container_ports: []
+mas_started: true
+
+mas_bind_address: "[::]:8080"
+mas_metrics_bind_address: "[::]:8081"
+mas_config: {}

@@ -1,0 +1,60 @@
+---
+argument_specs:
+  main:
+    short_description: Deploys one instance of the Matrix Authentication Service
+    options:
+      mas_name:
+        type: str
+        required: true
+        description: Name of the instance, used for the container and its directory.
+      mas_server_name:
+        type: str
+        required: true
+        description: The homeserver's `server_name`.
+      mas_public_base:
+        type: str
+        required: true
+        description: Public URL of MAS, for example `https://auth.example.com/`.
+      mas_synapse_url:
+        type: str
+        required: true
+        description: Base URL of synapse, as reachable from MAS.
+      mas_synapse_secret:
+        type: str
+        required: true
+        no_log: true
+        description: Secret shared with synapse.
+      mas_database_uri:
+        type: str
+        required: true
+        no_log: true
+        description: For example `postgresql://mas:password@localhost/mas`.
+      mas_encryption_key:
+        type: str
+        required: true
+        no_log: true
+        description: 64 hex characters. Can't be changed later.
+      mas_signing_key:
+        type: str
+        required: true
+        no_log: true
+        description: RSA private key in PEM format.
+      mas_config:
+        type: dict
+      mas_started:
+        type: bool
+        description: If false, the container is only created. syn2mas needs a database MAS hasn't been started with yet.
+      mas_bind_address:
+        type: str
+      mas_metrics_bind_address:
+        type: str
+      mas_container_network_mode:
+        type: str
+      mas_container_networks:
+        type: list
+        elements: dict
+      mas_container_ports:
+        type: list
+        elements: str
+      mas_container_labels:
+        type: dict

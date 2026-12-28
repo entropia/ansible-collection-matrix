@@ -1,0 +1,47 @@
+---
+- name: 'Ensure MAS user exists: {{ mas_user }}'
+  ansible.builtin.user:
+    name: "{{ mas_user }}"
+    state: present
+    system: true
+  register: mas_user_info
+
+- name: Ensure the MAS directory exists
+  ansible.builtin.file:
+    path: "{{ mas_base_path }}"
+    state: directory
+    owner: root
+    group: "{{ mas_user_info.group | default(mas_user) }}"
+    mode: "0750"
+
+- name: Ensure the MAS config is up to date
+  ansible.builtin.copy:
+    content: "{{ mas_config_complete | to_nice_yaml }}"
+    dest: "{{ mas_base_path }}/config.yaml"
+    owner: root
+    group: "{{ mas_user_info.group | default(mas_user) }}"
+    mode: "0640"
+  register: mas_config_file
+
+- name: Ensure the MAS container image is present
+  community.docker.docker_image:
+    name: "{{ mas_container_image_reference }}"
+    state: present
+    source: pull
+    force_source: "{{ mas_container_image_tag | default('', true) | length > 0 }}"
+
+- name: Ensure the MAS container exists
+  community.docker.docker_container:
+    name: "{{ mas_container_name }}"
+    image: "{{ mas_container_image_reference }}"
+    command: [--config, /config.yaml, server]
+    user: "{{ mas_user_info.uid | default(mas_user) }}:{{ mas_user_info.group | default(mas_user) }}"
+    volumes:
+      - "{{ mas_base_path }}/config.yaml:/config.yaml:ro"
+    network_mode: "{{ mas_container_network_mode | default(omit, true) }}"
+    networks: "{{ mas_container_networks | default(omit, true) }}"
+    labels: "{{ mas_container_labels }}"
+    ports: "{{ mas_container_ports | default(omit, true) }}"
+    restart_policy: unless-stopped
+    restart: "{{ mas_started and mas_config_file.changed }}"
+    state: "{{ mas_started | ternary('started', 'present') }}"

@@ -1,0 +1,17 @@
+---
+galaxy_info:
+  author: Jan Christian Grünhage
+  description: Role to run one matrix-authentication-service instance with docker
+
+  license: AGPL-3.0-only
+
+  min_ansible_version: "6"
+
+  platforms:
+    - name: Debian
+      versions:
+        - all
+
+  galaxy_tags: []
+
+dependencies: []

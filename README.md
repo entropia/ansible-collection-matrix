@@ -41,3 +41,5 @@ deploying commonly used matrix services:
   implementation in python, maintained mostly by element.
 - [`element`](roles/element/README.md): element-web, a reference matrix client implementation,
   able to run in the browser, maintained by element.
+- [`mas`](roles/mas/README.md): Matrix Authentication Service, handles
+  logins for synapse, maintained by element.

@@ -1,0 +1,37 @@
+---
+mas_base_config:
+  http:
+    public_base: "{{ mas_public_base }}"
+    listeners:
+      - name: web
+        resources:
+          - name: discovery
+          - name: human
+          - name: oauth
+          - name: compat
+          - name: graphql
+          - name: adminapi
+          - name: assets
+        binds:
+          - address: "{{ mas_bind_address }}"
+      - name: metrics
+        resources:
+          - name: prometheus
+        binds:
+          - address: "{{ mas_metrics_bind_address }}"
+  telemetry:
+    metrics:
+      exporter: prometheus
+  database:
+    uri: "{{ mas_database_uri }}"
+  matrix:
+    homeserver: "{{ mas_server_name }}"
+    endpoint: "{{ mas_synapse_url }}"
+    secret: "{{ mas_synapse_secret }}"
+  secrets:
+    encryption: "{{ mas_encryption_key }}"
+    keys:
+      - kid: rsa
+        # YAML re-wraps the key, so mask it line by line
+        key: "{{ mas_signing_key | split('\n') | map('register_secret', validation_action='ignore') | join('\n') }}"
+mas_config_complete: "{{ mas_base_config | combine(mas_config, recursive=True) }}"
