@@ -1,4 +1,20 @@
 ---
+- name: Validate the variables for lk-jwt-service
+  ansible.builtin.validate_argument_spec:
+    argument_spec:
+      matrix_server_name:
+        type: str
+        required: true
+      livekit_jwt_service_as_token:
+        type: str
+        required: true
+        no_log: true
+      livekit_jwt_service_hs_token:
+        type: str
+        required: true
+        no_log: true
+  when: livekit_jwt_service_container_enabled
+
 - name: 'Ensure livekit user exists: {{ livekit_user }}'
   ansible.builtin.user:
     name: "{{ livekit_user }}"

@@ -1,0 +1,51 @@
+---
+argument_specs:
+  main:
+    short_description: Deploys LiveKit, optionally with lk-jwt-service
+    options:
+      livekit_domain:
+        type: str
+        required: true
+        description: Public domain of the SFU.
+      livekit_api_key_secret:
+        type: str
+        required: true
+        no_log: true
+        description: API secret, at least 32 characters.
+      livekit_api_key_name:
+        type: str
+        no_log: false
+        description: Name of the API key, not confidential.
+      livekit_url:
+        type: str
+        description: Public URL of the SFU, as seen by clients.
+      livekit_config:
+        type: dict
+      livekit_container_labels:
+        type: dict
+      livekit_jwt_service_container_enabled:
+        type: bool
+      matrix_server_name:
+        type: str
+        description: The homeserver's `server_name`. Required for lk-jwt-service.
+      livekit_jwt_service_as_token:
+        type: str
+        no_log: true
+        description: Random string. Required for lk-jwt-service.
+      livekit_jwt_service_hs_token:
+        type: str
+        no_log: true
+        description: Random string. Required for lk-jwt-service.
+      livekit_jwt_service_bind:
+        type: str
+      livekit_jwt_service_homeserver_url:
+        type: str
+        description: Client-Server API of the homeserver, as reachable from lk-jwt-service.
+      livekit_jwt_service_remote_can_publish_homeservers:
+        type: list
+        elements: str
+        description: Other homeservers whose users may publish on this SFU, `*` for all of them.
+      livekit_jwt_service_container_env:
+        type: dict
+      livekit_jwt_service_container_labels:
+        type: dict

@@ -9,20 +9,8 @@ see [below](#network).
 
 ## Variables
 
-See [defaults](defaults/main.yml) for default variables.
+See the [argument specs](meta/argument_specs.yml) and [defaults](defaults/main.yml).
 `livekit_config` is merged over the generated LiveKit config.
-The following mandatory variables have to be declared in the inventory on a per-host basis:
-
-```yaml
-enable_livekit: true
-livekit_domain: # the fqdn for livekit
-livekit_jwt_service_container_enabled: # boolean value, for toggling the lk-jwt-service on / off
-
-# only with lk-jwt-service
-matrix_server_name: # the homeserver's server_name
-livekit_jwt_service_as_token: # random
-livekit_jwt_service_hs_token: # random
-```
 
 ## Network
 
