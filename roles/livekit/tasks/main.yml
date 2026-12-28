@@ -33,7 +33,7 @@
     dest: "{{ livekit_config_path }}/{{ livekit_config_file }}"
     owner: "{{ livekit_user_info.uid | default(livekit_user) }}"
     group: "{{ livekit_user_info.group | default(livekit_user) }}"
-    mode: "0644"
+    mode: "0640"
   notify:
     - restart-livekit
     - restart-jwt-service
