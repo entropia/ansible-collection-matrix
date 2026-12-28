@@ -1,0 +1,33 @@
+---
+element_admin_version: "0.1.22"
+element_admin_container_name: "element-admin"
+element_admin_container_image_reference: >-
+  {{
+    element_admin_container_image_repository
+    + ':'
+    + element_admin_container_image_tag | default(element_admin_version)
+  }}
+element_admin_container_image_repository: >-
+  {{
+    (
+      container_registries[element_admin_container_image_registry]
+      | default(element_admin_container_image_registry)
+    )
+    + '/'
+    + element_admin_container_image_name
+  }}
+element_admin_container_image_registry: "oci.element.io"
+element_admin_container_image_name: "element-admin"
+element_admin_container_labels: {}
+element_admin_container_ports: []
+element_admin_container_networks: ~
+
+element_admin_server_name: ""
+element_admin_synapse_api_root: ""
+element_admin_mas_api_root: ""
+element_admin_locked_down: false
+element_admin_container_env:
+  SERVER_NAME: "{{ element_admin_server_name }}"
+  SYNAPSE_API_ROOT: "{{ element_admin_synapse_api_root }}"
+  MAS_API_ROOT: "{{ element_admin_mas_api_root }}"
+  LOCKED_DOWN: "{{ element_admin_locked_down | to_json }}"

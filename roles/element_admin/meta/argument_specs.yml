@@ -1,0 +1,26 @@
+---
+argument_specs:
+  main:
+    short_description: Deploys Element Admin, a web UI for administrating synapse and MAS
+    options:
+      element_admin_server_name:
+        type: str
+        description: The homeserver's `server_name`. Users can choose the homeserver if it isn't set.
+      element_admin_synapse_api_root:
+        type: str
+        description: URL of synapse, looked up through the server name if not set.
+      element_admin_mas_api_root:
+        type: str
+        description: URL of MAS, looked up through the server name if not set.
+      element_admin_locked_down:
+        type: bool
+        description: Only let the browser talk to the servers above, which all have to be set.
+      element_admin_container_ports:
+        type: list
+        elements: str
+        description: Published ports of the container, which listens on 8080.
+      element_admin_container_networks:
+        type: list
+        elements: dict
+      element_admin_container_labels:
+        type: dict

@@ -1,0 +1,17 @@
+---
+- name: Ensure element-admin container image is present
+  community.docker.docker_image:
+    name: "{{ element_admin_container_image_reference }}"
+    state: present
+    source: pull
+    force_source: "{{ element_admin_container_image_tag | default('', true) | length > 0 }}"
+
+- name: Ensure element-admin container named '{{ element_admin_container_name }}' is running
+  community.docker.docker_container:
+    name: "{{ element_admin_container_name }}"
+    image: "{{ element_admin_container_image_reference }}"
+    env: "{{ element_admin_container_env }}"
+    ports: "{{ element_admin_container_ports | default(omit, true) }}"
+    labels: "{{ element_admin_container_labels }}"
+    networks: "{{ element_admin_container_networks | default(omit, true) }}"
+    restart_policy: unless-stopped
