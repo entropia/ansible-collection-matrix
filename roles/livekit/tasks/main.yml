@@ -47,7 +47,7 @@
   ansible.builtin.copy:
     content: "{{ livekit_config_complete | to_nice_yaml }}"
     dest: "{{ livekit_config_path }}/{{ livekit_config_file }}"
-    owner: "{{ livekit_user_info.uid | default(livekit_user) }}"
+    owner: root
     group: "{{ livekit_user_info.group | default(livekit_user) }}"
     mode: "0640"
   notify: restart-livekit
@@ -67,7 +67,7 @@
     image: "{{ livekit_container_image_reference }}"
     command: "{{ livekit_container_command }}"
     env: "{{ livekit_container_env | default(omit, true) }}"
-    user: "{{ livekit_container_user | default(omit, true) }}"
+    user: "{{ livekit_user_info.uid | default(livekit_user) }}:{{ livekit_user_info.group | default(livekit_user) }}"
     labels: "{{ livekit_container_labels }}"
     volumes: "{{ livekit_container_combined_volumes | default(omit, true) }}"
     network_mode: "{{ livekit_container_network_mode | default(omit, true) }}"
@@ -79,6 +79,7 @@
     name: "{{ livekit_jwt_service_container_name }}"
     image: "{{ livekit_jwt_service_container_image_reference }}"
     env: "{{ livekit_jwt_service_container_env_complete }}"
+    user: "{{ livekit_user_info.uid | default(livekit_user) }}:{{ livekit_user_info.group | default(livekit_user) }}"
     labels: "{{ livekit_jwt_service_container_labels }}"
     ports: "{{ livekit_jwt_service_container_ports | default(omit, true) }}"
     network_mode: "{{ livekit_jwt_service_container_network_mode | default(omit, true) }}"
