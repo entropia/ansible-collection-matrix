@@ -103,9 +103,9 @@ matrix_synapse_base_config:
   log_config: "{{ matrix_synapse_base_path }}/log.config"
   media_store_path: "{{ matrix_synapse_base_path }}/media_store"
   registration_shared_secret: >-
-    {{ registration_shared_secret_file.content | b64decode }}
-  form_secret: "{{ form_secret_file.content | b64decode }}"
-  macaroon_secret_key: "{{ macaroon_file.content | b64decode }}"
+    {{ registration_shared_secret_file.content | b64decode | register_secret }}
+  form_secret: "{{ form_secret_file.content | b64decode | register_secret }}"
+  macaroon_secret_key: "{{ macaroon_file.content | b64decode | register_secret }}"
   signing_key_path: "{{ matrix_synapse_signing_key_path }}"
   enable_metrics: "{{ matrix_synapse_metrics_enabled }}"
   report_stats: "{{ matrix_synapse_report_stats }}"
