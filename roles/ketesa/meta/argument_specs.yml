@@ -1,0 +1,17 @@
+---
+argument_specs:
+  main:
+    short_description: Deploys Ketesa, a web UI for administrating synapse and MAS
+    options:
+      ketesa_config:
+        type: dict
+        description: See <https://github.com/etkecc/ketesa/blob/main/docs/config.md>.
+      ketesa_container_ports:
+        type: list
+        elements: str
+        description: Published ports of the container, which listens on 8080.
+      ketesa_container_networks:
+        type: list
+        elements: dict
+      ketesa_container_labels:
+        type: dict
