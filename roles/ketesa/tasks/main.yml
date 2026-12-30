@@ -1,0 +1,33 @@
+---
+- name: Ensure the ketesa directory exists
+  ansible.builtin.file:
+    path: "{{ ketesa_base_path }}"
+    state: directory
+    mode: "0755"
+
+- name: Ensure the ketesa config is up to date
+  ansible.builtin.copy:
+    content: "{{ ketesa_config | to_nice_json }}"
+    dest: "{{ ketesa_base_path }}/config.json"
+    mode: "0644"
+  register: ketesa_config_file
+
+- name: Ensure ketesa container image is present
+  community.docker.docker_image:
+    name: "{{ ketesa_container_image_reference }}"
+    state: present
+    source: pull
+    force_source: "{{ ketesa_container_image_tag | default('', true) | length > 0 }}"
+
+- name: Ensure ketesa container named '{{ ketesa_container_name }}' is running
+  community.docker.docker_container:
+    name: "{{ ketesa_container_name }}"
+    image: "{{ ketesa_container_image_reference }}"
+    volumes:
+      - "{{ ketesa_base_path }}/config.json:/var/public/config.json:ro"
+    ports: "{{ ketesa_container_ports | default(omit, true) }}"
+    labels: "{{ ketesa_container_labels }}"
+    networks: "{{ ketesa_container_networks | default(omit, true) }}"
+    restart_policy: unless-stopped
+    # The mount keeps pointing to the replaced file otherwise
+    restart: "{{ ketesa_config_file.changed }}"

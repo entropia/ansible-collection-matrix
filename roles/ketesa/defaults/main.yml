@@ -1,0 +1,28 @@
+---
+ketesa_version: "1.6.0"
+ketesa_base_path: "/opt/ketesa"
+ketesa_container_name: "ketesa"
+ketesa_container_image_reference: >-
+  {{
+    ketesa_container_image_repository
+    + ':'
+    + ketesa_container_image_tag | default('v' + ketesa_version)
+  }}
+ketesa_container_image_repository: >-
+  {{
+    (
+      container_registries[ketesa_container_image_registry]
+      | default(ketesa_container_image_registry)
+    )
+    + '/'
+    + ketesa_container_image_namespace
+    + ketesa_container_image_name
+  }}
+ketesa_container_image_registry: "ghcr.io"
+ketesa_container_image_namespace: "etkecc/"
+ketesa_container_image_name: "ketesa"
+ketesa_container_labels: {}
+ketesa_container_ports: []
+ketesa_container_networks: ~
+
+ketesa_config: {}

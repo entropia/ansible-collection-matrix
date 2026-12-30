@@ -45,3 +45,5 @@ deploying commonly used matrix services:
   logins for synapse, maintained by element.
 - [`element_admin`](roles/element_admin/README.md): Element Admin, a web UI for
   administrating synapse and MAS, maintained by element.
+- [`ketesa`](roles/ketesa/README.md): Ketesa, a web UI for administrating
+  synapse and MAS, maintained by etke.cc.
